@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #demo {
+    width: 90vw;
+    max-width: 400px;
+}
+        #demo button{
+            margin: 10px;
+            padding: 10px;
+        }
+        #demo #ac{
+            padding: 5px;;
+        }
+        #demo #z{
+            padding: 7px;
+        }
+        #display{
+         padding: 13px;
+        padding-bottom: 10px;
+        border: none;
+        }
+        #demo1 {
+    color: green;
+    font-weight: bold;
+    min-height: 20px;
+}
+    </style>
+</head>
+<body>
+    <div id="demo">
+    <input type="text" name="" id="display" ><br><br>
+    <p id="demo1" onclick="clean()"></p>
+    
+        <button id="ac" onclick="clean()">AC</button>
+        <button onclick="append('%')">%</button>
+        <button onclick="append('$')">$</button>
+        <button onclick="append('/')">/</button><br>
+
+       <button onclick="append('1')">1</button>
+       <button  onclick="append('2')">2</button>
+       <button onclick="append('3')">3</button>
+       <button onclick="append('+')">+</button><br>
+       <button onclick="append('4')">4</button>
+       <button onclick="append('5')">5</button>
+       <button onclick="append('6')">6</button>
+       <button onclick="append('-')">-</button><br>
+       <button onclick="append('7')">7</button>
+       <button onclick="append('8')">8</button>
+       <button onclick="append('9')">9</button>
+       <button onclick="append('*')">*</button><br>
+       <button id="z" onclick="append('00')">00</button>
+       <button onclick="append('0')">0</button>
+       <button onclick="append('.')">.</button>
+       <button onclick="cal()">=</button>
+    </div>
+    <script>
+        function append(value){
+            document.getElementById("display").value+=value;
+            pre();
+        }
+        function cal(){
+            let res=document.getElementById("display").value
+            document.getElementById("display").value=eval(res);
+        }
+        function clean(){
+            document.getElementById("display").value="";
+            document.getElementById("demo1").innerText="";
+        }
+        function pre(){
+            let exp=document.getElementById("display").value;
+            let ans=document.getElementById("demo1");
+            ans.innerText=eval(exp)
+
+        }
+    </script>
+</body>
+</html>
